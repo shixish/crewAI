@@ -1,0 +1,95 @@
+---
+title: "Diffbot Search Tool"
+description: "Search the web with the Diffbot web search API and get ranked results with content snippets."
+icon: "magnifying-glass"
+mode: "wide"
+---
+
+The `DiffbotSearchTool` lets CrewAI agents search the web with the Diffbot web search API. It returns JSON with ranked results (title, `pageUrl`, content snippet and date).
+
+## Installation
+
+Install the CrewAI tools package with the Diffbot extra:
+
+```shell
+pip install 'crewai-tools[diffbot]'
+```
+
+Or install the SDK directly:
+
+```shell
+uv add crewai[tools] diffbot
+```
+
+## Environment Variables
+
+Set your Diffbot API token as an environment variable:
+
+```bash
+export DIFFBOT_API_TOKEN='YOUR_DIFFBOT_TOKEN'
+```
+
+Get a free Diffbot token at https://app.diffbot.com/get-started. The tool also accepts `DIFFBOT_TOKEN` as a fallback (the variable used by the Diffbot MCP server) and reads `~/.diffbot/credentials`.
+
+<Note>
+The tool uses the current [`diffbot`](https://pypi.org/project/diffbot/) package ([GitHub](https://github.com/diffbot/diffbot-python)). The older `diffbot-python` package is legacy and receives no further updates.
+</Note>
+
+## Example Usage
+
+```python
+from crewai import Agent, Task, Crew
+from crewai_tools import DiffbotSearchTool
+
+# Initialize the tool
+tool = DiffbotSearchTool()
+
+agent = Agent(
+    role='Research Analyst',
+    goal='Find the latest information on any topic',
+    backstory='An expert researcher who finds relevant, up-to-date information.',
+    tools=[tool],
+    verbose=True
+)
+
+task = Task(
+    description='Find the top 3 recent breakthroughs in quantum computing.',
+    expected_output='A summary of the top 3 breakthroughs with source URLs.',
+    agent=agent
+)
+
+crew = Crew(
+    agents=[agent],
+    tasks=[task],
+    verbose=True
+)
+
+result = crew.kickoff()
+print(result)
+```
+
+## Configuration Options
+
+The `DiffbotSearchTool` accepts the following parameters during initialization:
+
+- `api_token` (str, optional): Your Diffbot API token. Falls back to the `DIFFBOT_API_TOKEN` environment variable, then `~/.diffbot/credentials`, then `DIFFBOT_TOKEN`.
+- `num_results` (int, optional): Maximum number of results to return. `None` uses the API default. Defaults to `5`.
+- `snippet_length` (str, optional): How much matching page content to return per result: `"short"`, `"medium"`, `"long"` or `"full"`. `None` uses the API default. Defaults to `None`.
+
+When calling the tool (or when an agent invokes it), the following parameters are available:
+
+- `query` (str): **Required**. The web search query.
+
+## Features
+
+- **Ranked Web Results**: Title, URL, content snippet and date for each result
+- **Adjustable Snippets**: Choose `short`, `medium`, `long` or `full` content per result
+- **Result Limits**: Control the number of results to keep responses small
+- **Async Support**: Works with `arun` for async agent workflows
+
+## Resources
+
+- [Diffbot Python SDK](https://github.com/diffbot/diffbot-python)
+- [`diffbot` on PyPI](https://pypi.org/project/diffbot/)
+- [Diffbot documentation](https://docs.diffbot.com/)
+- [Diffbot](https://app.diffbot.com/get-started)

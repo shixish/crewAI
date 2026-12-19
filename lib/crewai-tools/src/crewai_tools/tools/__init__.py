@@ -62,6 +62,11 @@ from crewai_tools.tools.db2_search_tool import (
     DB2ToolSchema,
     DB2VectorSearchTool,
 )
+from crewai_tools.tools.diffbot_tools.diffbot_extract_tool import DiffbotExtractTool
+from crewai_tools.tools.diffbot_tools.diffbot_knowledge_graph_tool import (
+    DiffbotKnowledgeGraphTool,
+)
+from crewai_tools.tools.diffbot_tools.diffbot_search_tool import DiffbotSearchTool
 from crewai_tools.tools.directory_read_tool.directory_read_tool import (
     DirectoryReadTool,
 )
@@ -259,6 +264,9 @@ __all__ = [
     "DaytonaExecTool",
     "DaytonaFileTool",
     "DaytonaPythonTool",
+    "DiffbotExtractTool",
+    "DiffbotKnowledgeGraphTool",
+    "DiffbotSearchTool",
     "DirectoryReadTool",
     "DirectorySearchTool",
     "E2BExecTool",

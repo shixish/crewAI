@@ -1,0 +1,95 @@
+---
+title: "Diffbot Search Tool"
+description: "Diffbot 웹 검색 API로 웹을 검색하고 콘텐츠 스니펫이 포함된 순위별 결과를 받습니다."
+icon: "magnifying-glass"
+mode: "wide"
+---
+
+`DiffbotSearchTool`은 CrewAI 에이전트가 Diffbot 웹 검색 API로 웹을 검색할 수 있게 합니다. 순위별 결과(제목, `pageUrl`, 콘텐츠 스니펫, 날짜)가 포함된 JSON을 반환합니다.
+
+## 설치
+
+Diffbot extra와 함께 CrewAI tools 패키지를 설치하세요:
+
+```shell
+pip install 'crewai-tools[diffbot]'
+```
+
+또는 SDK를 직접 설치하세요:
+
+```shell
+uv add crewai[tools] diffbot
+```
+
+## 환경 변수
+
+Diffbot API 토큰을 환경 변수로 설정하세요:
+
+```bash
+export DIFFBOT_API_TOKEN='YOUR_DIFFBOT_TOKEN'
+```
+
+https://app.diffbot.com/get-started 에서 무료 Diffbot 토큰을 받을 수 있습니다. 이 도구는 대체 값으로 `DIFFBOT_TOKEN`(Diffbot MCP 서버에서 사용하는 변수)도 허용하며 `~/.diffbot/credentials`도 읽습니다.
+
+<Note>
+이 도구는 최신 [`diffbot`](https://pypi.org/project/diffbot/) 패키지([GitHub](https://github.com/diffbot/diffbot-python))를 사용합니다. 이전 `diffbot-python` 패키지는 레거시이며 더 이상 업데이트되지 않습니다.
+</Note>
+
+## 사용 예시
+
+```python
+from crewai import Agent, Task, Crew
+from crewai_tools import DiffbotSearchTool
+
+# Initialize the tool
+tool = DiffbotSearchTool()
+
+agent = Agent(
+    role='Research Analyst',
+    goal='Find the latest information on any topic',
+    backstory='An expert researcher who finds relevant, up-to-date information.',
+    tools=[tool],
+    verbose=True
+)
+
+task = Task(
+    description='Find the top 3 recent breakthroughs in quantum computing.',
+    expected_output='A summary of the top 3 breakthroughs with source URLs.',
+    agent=agent
+)
+
+crew = Crew(
+    agents=[agent],
+    tasks=[task],
+    verbose=True
+)
+
+result = crew.kickoff()
+print(result)
+```
+
+## 구성 옵션
+
+`DiffbotSearchTool`는 초기화 시 다음 매개변수를 받습니다:
+
+- `api_token` (str, 선택): Diffbot API 토큰입니다. 제공하지 않으면 `DIFFBOT_API_TOKEN` 환경 변수, `~/.diffbot/credentials`, `DIFFBOT_TOKEN` 순으로 사용합니다.
+- `num_results` (int, 선택): 반환할 최대 결과 수입니다. `None`이면 API 기본값을 사용합니다. 기본값: `5`.
+- `snippet_length` (str, 선택): 결과별로 반환할 일치하는 페이지 콘텐츠의 양: `"short"`, `"medium"`, `"long"`, `"full"`. `None`이면 API 기본값을 사용합니다. 기본값: `None`.
+
+도구를 호출할 때(또는 에이전트가 호출할 때) 다음 매개변수를 사용할 수 있습니다:
+
+- `query` (str): **필수**. 웹 검색 쿼리입니다.
+
+## 기능
+
+- **순위별 웹 결과**: 각 결과의 제목, URL, 콘텐츠 스니펫, 날짜
+- **조정 가능한 스니펫**: 결과별로 `short`, `medium`, `long`, `full` 콘텐츠 선택
+- **결과 수 제한**: 응답 크기를 작게 유지하도록 결과 수 제어
+- **비동기 지원**: 비동기 에이전트 워크플로우를 위한 `arun` 지원
+
+## 리소스
+
+- [Diffbot Python SDK](https://github.com/diffbot/diffbot-python)
+- [`diffbot` on PyPI](https://pypi.org/project/diffbot/)
+- [Diffbot documentation](https://docs.diffbot.com/)
+- [Diffbot](https://app.diffbot.com/get-started)

@@ -1,0 +1,95 @@
+---
+title: "Diffbot Extract Tool"
+description: "Extract clean, structured content from any web page with the Diffbot Extract API."
+icon: "file-lines"
+mode: "wide"
+---
+
+The `DiffbotExtractTool` lets CrewAI agents extract clean, structured content (title, text, author, date, images and more) from any web page URL using the [Diffbot Extract API](https://docs.diffbot.com/).
+
+## Installation
+
+Install the CrewAI tools package with the Diffbot extra:
+
+```shell
+pip install 'crewai-tools[diffbot]'
+```
+
+Or install the SDK directly:
+
+```shell
+uv add crewai[tools] diffbot
+```
+
+## Environment Variables
+
+Set your Diffbot API token as an environment variable:
+
+```bash
+export DIFFBOT_API_TOKEN='YOUR_DIFFBOT_TOKEN'
+```
+
+Get a free Diffbot token at https://app.diffbot.com/get-started. The tool also accepts `DIFFBOT_TOKEN` as a fallback (the variable used by the Diffbot MCP server) and reads `~/.diffbot/credentials`.
+
+<Note>
+The tool uses the current [`diffbot`](https://pypi.org/project/diffbot/) package ([GitHub](https://github.com/diffbot/diffbot-python)). The older `diffbot-python` package is legacy and receives no further updates.
+</Note>
+
+## Example Usage
+
+```python
+from crewai import Agent, Task, Crew
+from crewai_tools import DiffbotExtractTool
+
+# Initialize the tool
+tool = DiffbotExtractTool()
+
+agent = Agent(
+    role='Research Analyst',
+    goal='Read web pages and summarize them',
+    backstory='An expert researcher who reads sources carefully.',
+    tools=[tool],
+    verbose=True
+)
+
+task = Task(
+    description='Extract the main content of https://example.com and summarize it.',
+    expected_output='A short summary of the page.',
+    agent=agent
+)
+
+crew = Crew(
+    agents=[agent],
+    tasks=[task],
+    verbose=True
+)
+
+result = crew.kickoff()
+print(result)
+```
+
+## Configuration Options
+
+The `DiffbotExtractTool` accepts the following parameters during initialization:
+
+- `api_token` (str, optional): Your Diffbot API token. Falls back to the `DIFFBOT_API_TOKEN` environment variable, then `~/.diffbot/credentials`, then `DIFFBOT_TOKEN`.
+- `fmt` (str, optional): `"markdown"` returns LLM-friendly page text; `"json"` returns Diffbot's full structured fields. Defaults to `"markdown"`.
+
+When calling the tool (or when an agent invokes it), the following parameters are available:
+
+- `url` (str): **Required**. The URL of the web page to extract content from.
+- `api` (str, optional): Diffbot Extract API to use: `"analyze"` (auto-detects the page type), `"article"`, `"product"`, `"discussion"`, `"job"`, `"image"`, `"video"`, `"list"` or `"event"`. Defaults to `"analyze"`.
+
+## Features
+
+- **Structured Extraction**: Title, text, author, date, images and more from any URL
+- **Page-Type Detection**: `analyze` auto-detects articles, products, discussions, jobs, events and more
+- **LLM-Friendly Output**: Markdown by default, or full JSON fields
+- **Async Support**: Works with `arun` for async agent workflows
+
+## Resources
+
+- [Diffbot Python SDK](https://github.com/diffbot/diffbot-python)
+- [`diffbot` on PyPI](https://pypi.org/project/diffbot/)
+- [Diffbot Extract documentation](https://docs.diffbot.com/)
+- [Diffbot](https://app.diffbot.com/get-started)
