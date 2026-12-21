@@ -8908,6 +8908,384 @@
       }
     },
     {
+      "description": "Extract clean, structured content (title, text, author, date, images and more) from any web page URL using the Diffbot Extract API. Returns JSON.",
+      "env_vars": [
+        {
+          "default": null,
+          "description": "API token for Diffbot (free token at https://app.diffbot.com/get-started)",
+          "name": "DIFFBOT_API_TOKEN",
+          "required": true
+        }
+      ],
+      "humanized_name": "Diffbot Extract",
+      "init_params_schema": {
+        "$defs": {
+          "EnvVar": {
+            "properties": {
+              "default": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Default"
+              },
+              "description": {
+                "title": "Description",
+                "type": "string"
+              },
+              "name": {
+                "title": "Name",
+                "type": "string"
+              },
+              "required": {
+                "default": true,
+                "title": "Required",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "name",
+              "description"
+            ],
+            "title": "EnvVar",
+            "type": "object"
+          },
+          "ToolFailurePolicy": {
+            "description": "How an agent reacts when one of its tools reports a failure.",
+            "enum": [
+              "ignore",
+              "warn",
+              "raise"
+            ],
+            "title": "ToolFailurePolicy",
+            "type": "string"
+          }
+        },
+        "description": "Extract structured content from a URL with the Diffbot Extract API.\n\nAttributes:\n    name: The name of the tool.\n    description: A description of the tool's purpose.\n    args_schema: The schema for the tool's arguments.\n    fmt: Output format, 'markdown' (LLM-friendly text) or 'json' (full\n        structured fields).\n    api_token: Diffbot API token (see DiffbotBaseTool).",
+        "properties": {
+          "api_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Diffbot API token. Falls back to DIFFBOT_API_TOKEN, then ~/.diffbot/credentials. Get a free token at https://app.diffbot.com/get-started.",
+            "required": false,
+            "title": "Api Token"
+          },
+          "fmt": {
+            "default": "markdown",
+            "description": "'markdown' returns LLM-friendly page text; 'json' returns Diffbot's full structured fields.",
+            "enum": [
+              "markdown",
+              "json"
+            ],
+            "title": "Fmt",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "title": "DiffbotExtractTool",
+        "type": "object"
+      },
+      "name": "DiffbotExtractTool",
+      "package_dependencies": [
+        "diffbot"
+      ],
+      "run_params_schema": {
+        "description": "Input schema for DiffbotExtractTool.",
+        "properties": {
+          "api": {
+            "default": "analyze",
+            "description": "Diffbot Extract API to use. 'analyze' auto-detects the page type; pick a specific type (e.g. 'article', 'product') when known.",
+            "enum": [
+              "analyze",
+              "article",
+              "product",
+              "discussion",
+              "job",
+              "image",
+              "video",
+              "list",
+              "event"
+            ],
+            "title": "Api",
+            "type": "string"
+          },
+          "url": {
+            "description": "The URL of the web page to extract content from.",
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "DiffbotExtractToolSchema",
+        "type": "object"
+      }
+    },
+    {
+      "description": "Query the Diffbot Knowledge Graph with Diffbot Query Language (DQL) to find organizations, people, articles, products and other entities. Returns JSON.",
+      "env_vars": [
+        {
+          "default": null,
+          "description": "API token for Diffbot (free token at https://app.diffbot.com/get-started)",
+          "name": "DIFFBOT_API_TOKEN",
+          "required": true
+        }
+      ],
+      "humanized_name": "Diffbot Knowledge Graph",
+      "init_params_schema": {
+        "$defs": {
+          "EnvVar": {
+            "properties": {
+              "default": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Default"
+              },
+              "description": {
+                "title": "Description",
+                "type": "string"
+              },
+              "name": {
+                "title": "Name",
+                "type": "string"
+              },
+              "required": {
+                "default": true,
+                "title": "Required",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "name",
+              "description"
+            ],
+            "title": "EnvVar",
+            "type": "object"
+          },
+          "ToolFailurePolicy": {
+            "description": "How an agent reacts when one of its tools reports a failure.",
+            "enum": [
+              "ignore",
+              "warn",
+              "raise"
+            ],
+            "title": "ToolFailurePolicy",
+            "type": "string"
+          }
+        },
+        "description": "Query the Diffbot Knowledge Graph with Diffbot Query Language (DQL).\n\nAttributes:\n    name: The name of the tool.\n    description: A description of the tool's purpose.\n    args_schema: The schema for the tool's arguments.\n    size: Maximum number of entities to return.\n    filter: Space-separated entity fields to return (DQL filter).\n    api_token: Diffbot API token (see DiffbotBaseTool).",
+        "properties": {
+          "api_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Diffbot API token. Falls back to DIFFBOT_API_TOKEN, then ~/.diffbot/credentials. Get a free token at https://app.diffbot.com/get-started.",
+            "required": false,
+            "title": "Api Token"
+          },
+          "filter": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Space-separated entity fields to return (DQL filter), e.g. 'name homepageUri description'. Keeps responses small.",
+            "title": "Filter"
+          },
+          "size": {
+            "default": 5,
+            "description": "Maximum number of entities to return.",
+            "title": "Size",
+            "type": "integer"
+          }
+        },
+        "required": [],
+        "title": "DiffbotKnowledgeGraphTool",
+        "type": "object"
+      },
+      "name": "DiffbotKnowledgeGraphTool",
+      "package_dependencies": [
+        "diffbot"
+      ],
+      "run_params_schema": {
+        "description": "Input schema for DiffbotKnowledgeGraphTool.",
+        "properties": {
+          "query": {
+            "description": "A Diffbot Query Language (DQL) query, e.g. type:Organization name:\"Diffbot\" or type:Person employments.employer.name:\"Diffbot\".",
+            "title": "Query",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "DiffbotKnowledgeGraphToolSchema",
+        "type": "object"
+      }
+    },
+    {
+      "description": "Search the web with the Diffbot web search API. Returns JSON with ranked results (title, pageUrl, content snippet, date).",
+      "env_vars": [
+        {
+          "default": null,
+          "description": "API token for Diffbot (free token at https://app.diffbot.com/get-started)",
+          "name": "DIFFBOT_API_TOKEN",
+          "required": true
+        }
+      ],
+      "humanized_name": "Diffbot Web Search",
+      "init_params_schema": {
+        "$defs": {
+          "EnvVar": {
+            "properties": {
+              "default": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "default": null,
+                "title": "Default"
+              },
+              "description": {
+                "title": "Description",
+                "type": "string"
+              },
+              "name": {
+                "title": "Name",
+                "type": "string"
+              },
+              "required": {
+                "default": true,
+                "title": "Required",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "name",
+              "description"
+            ],
+            "title": "EnvVar",
+            "type": "object"
+          },
+          "ToolFailurePolicy": {
+            "description": "How an agent reacts when one of its tools reports a failure.",
+            "enum": [
+              "ignore",
+              "warn",
+              "raise"
+            ],
+            "title": "ToolFailurePolicy",
+            "type": "string"
+          }
+        },
+        "description": "Search the web with the Diffbot web search API.\n\nAttributes:\n    name: The name of the tool.\n    description: A description of the tool's purpose.\n    args_schema: The schema for the tool's arguments.\n    num_results: Maximum number of results to return.\n    snippet_length: How much matching page content to return per result.\n    api_token: Diffbot API token (see DiffbotBaseTool).",
+        "properties": {
+          "api_token": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Diffbot API token. Falls back to DIFFBOT_API_TOKEN, then ~/.diffbot/credentials. Get a free token at https://app.diffbot.com/get-started.",
+            "required": false,
+            "title": "Api Token"
+          },
+          "num_results": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": 5,
+            "description": "Maximum number of results to return. None uses the API default.",
+            "title": "Num Results"
+          },
+          "snippet_length": {
+            "anyOf": [
+              {
+                "enum": [
+                  "short",
+                  "medium",
+                  "long",
+                  "full"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "How much matching page content to return per result. None uses the API default.",
+            "title": "Snippet Length"
+          }
+        },
+        "required": [],
+        "title": "DiffbotSearchTool",
+        "type": "object"
+      },
+      "name": "DiffbotSearchTool",
+      "package_dependencies": [
+        "diffbot"
+      ],
+      "run_params_schema": {
+        "description": "Input schema for DiffbotSearchTool.",
+        "properties": {
+          "query": {
+            "description": "The web search query.",
+            "title": "Query",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "DiffbotSearchToolSchema",
+        "type": "object"
+      }
+    },
+    {
       "description": "A tool that can be used to recursively list a directory's content.",
       "env_vars": [],
       "humanized_name": "List files in directory",

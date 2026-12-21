@@ -252,6 +252,7 @@
                           "edge/en/tools/web-scraping/stagehandtool",
                           "edge/en/tools/web-scraping/firecrawlcrawlwebsitetool",
                           "edge/en/tools/web-scraping/firecrawlscrapewebsitetool",
+                          "edge/en/tools/web-scraping/diffbotextracttool",
                           "edge/en/tools/web-scraping/oxylabsscraperstool",
                           "edge/en/tools/web-scraping/brightdata-tools",
                           "edge/en/tools/web-scraping/youai-contents"
@@ -266,6 +267,8 @@
                           "edge/en/tools/search-research/bravesearchtool",
                           "edge/en/tools/search-research/exasearchtool",
                           "edge/en/tools/search-research/linkupsearchtool",
+                          "edge/en/tools/search-research/diffbotsearchtool",
+                          "edge/en/tools/search-research/diffbotknowledgegraphtool",
                           "edge/en/tools/search-research/githubsearchtool",
                           "edge/en/tools/search-research/websitesearchtool",
                           "edge/en/tools/search-research/codedocssearchtool",
@@ -28605,6 +28608,7 @@
                           "edge/pt-BR/tools/web-scraping/stagehandtool",
                           "edge/pt-BR/tools/web-scraping/firecrawlcrawlwebsitetool",
                           "edge/pt-BR/tools/web-scraping/firecrawlscrapewebsitetool",
+                          "edge/pt-BR/tools/web-scraping/diffbotextracttool",
                           "edge/pt-BR/tools/web-scraping/oxylabsscraperstool"
                         ]
                       },
@@ -28617,6 +28621,8 @@
                           "edge/pt-BR/tools/search-research/bravesearchtool",
                           "edge/pt-BR/tools/search-research/exasearchtool",
                           "edge/pt-BR/tools/search-research/linkupsearchtool",
+                          "edge/pt-BR/tools/search-research/diffbotsearchtool",
+                          "edge/pt-BR/tools/search-research/diffbotknowledgegraphtool",
                           "edge/pt-BR/tools/search-research/githubsearchtool",
                           "edge/pt-BR/tools/search-research/websitesearchtool",
                           "edge/pt-BR/tools/search-research/codedocssearchtool",
@@ -54508,6 +54514,7 @@
                           "edge/ko/tools/web-scraping/stagehandtool",
                           "edge/ko/tools/web-scraping/firecrawlcrawlwebsitetool",
                           "edge/ko/tools/web-scraping/firecrawlscrapewebsitetool",
+                          "edge/ko/tools/web-scraping/diffbotextracttool",
                           "edge/ko/tools/web-scraping/oxylabsscraperstool",
                           "edge/ko/tools/web-scraping/brightdata-tools"
                         ]
@@ -54521,6 +54528,8 @@
                           "edge/ko/tools/search-research/bravesearchtool",
                           "edge/ko/tools/search-research/exasearchtool",
                           "edge/ko/tools/search-research/linkupsearchtool",
+                          "edge/ko/tools/search-research/diffbotsearchtool",
+                          "edge/ko/tools/search-research/diffbotknowledgegraphtool",
                           "edge/ko/tools/search-research/githubsearchtool",
                           "edge/ko/tools/search-research/websitesearchtool",
                           "edge/ko/tools/search-research/codedocssearchtool",
@@ -81273,6 +81282,7 @@
                           "edge/ar/tools/web-scraping/stagehandtool",
                           "edge/ar/tools/web-scraping/firecrawlcrawlwebsitetool",
                           "edge/ar/tools/web-scraping/firecrawlscrapewebsitetool",
+                          "edge/ar/tools/web-scraping/diffbotextracttool",
                           "edge/ar/tools/web-scraping/oxylabsscraperstool",
                           "edge/ar/tools/web-scraping/brightdata-tools"
                         ]
@@ -81286,6 +81296,8 @@
                           "edge/ar/tools/search-research/bravesearchtool",
                           "edge/ar/tools/search-research/exasearchtool",
                           "edge/ar/tools/search-research/linkupsearchtool",
+                          "edge/ar/tools/search-research/diffbotsearchtool",
+                          "edge/ar/tools/search-research/diffbotknowledgegraphtool",
                           "edge/ar/tools/search-research/githubsearchtool",
                           "edge/ar/tools/search-research/websitesearchtool",
                           "edge/ar/tools/search-research/codedocssearchtool",

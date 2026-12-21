@@ -1,0 +1,120 @@
+---
+title: "Diffbot Knowledge Graph Tool"
+description: "Consulte o Diffbot Knowledge Graph com a Diffbot Query Language (DQL) para encontrar organizações, pessoas, artigos e mais."
+icon: "diagram-project"
+mode: "wide"
+---
+
+A `DiffbotKnowledgeGraphTool` permite que agentes do CrewAI consultem o [Diffbot Knowledge Graph](https://docs.diffbot.com/docs/dql-quickstart) com a Diffbot Query Language (DQL) para encontrar organizações, pessoas, artigos, produtos e outras entidades. Ela retorna JSON.
+
+## Instalação
+
+Instale o pacote de ferramentas do CrewAI com o extra do Diffbot:
+
+```shell
+pip install 'crewai-tools[diffbot]'
+```
+
+Ou instale o SDK diretamente:
+
+```shell
+uv add crewai[tools] diffbot
+```
+
+## Variáveis de Ambiente
+
+Defina seu token de API do Diffbot como uma variável de ambiente:
+
+```bash
+export DIFFBOT_API_TOKEN='YOUR_DIFFBOT_TOKEN'
+```
+
+Obtenha um token gratuito do Diffbot em https://app.diffbot.com/get-started. A ferramenta também lê `~/.diffbot/credentials`.
+
+<Note>
+A ferramenta usa o pacote atual [`diffbot`](https://pypi.org/project/diffbot/) ([GitHub](https://github.com/diffbot/diffbot-python)). O pacote antigo `diffbot-python` é legado e não receberá mais atualizações.
+</Note>
+
+## Exemplo de Uso
+
+```python
+from crewai import Agent, Task, Crew
+from crewai_tools import DiffbotKnowledgeGraphTool
+
+# Initialize the tool
+tool = DiffbotKnowledgeGraphTool()
+
+agent = Agent(
+    role='Company Researcher',
+    goal='Look up facts about organizations and people',
+    backstory='An analyst who relies on structured knowledge graph data.',
+    tools=[tool],
+    verbose=True
+)
+
+task = Task(
+    description='Find basic information about the company Diffbot.',
+    expected_output='A short company profile with its homepage and description.',
+    agent=agent
+)
+
+crew = Crew(
+    agents=[agent],
+    tasks=[task],
+    verbose=True
+)
+
+result = crew.kickoff()
+print(result)
+```
+
+## Exemplos de DQL
+
+Encontre uma organização pelo nome:
+
+```python
+tool = DiffbotKnowledgeGraphTool(size=3)
+tool.run(query='type:Organization name:"Diffbot"')
+```
+
+Encontre pessoas que trabalham em uma organização:
+
+```python
+tool = DiffbotKnowledgeGraphTool(size=3)
+tool.run(query='type:Person employments.employer.name:"Diffbot"')
+```
+
+Encontre artigos recentes sobre um tópico:
+
+```python
+tool = DiffbotKnowledgeGraphTool(size=3)
+tool.run(query='type:Article tags.label:"Artificial Intelligence" sortBy:date')
+```
+
+[DQL quickstart](https://docs.diffbot.com/docs/dql-quickstart)
+
+## Opções de Configuração
+
+A `DiffbotKnowledgeGraphTool` aceita os seguintes parâmetros durante a inicialização:
+
+- `api_token` (str, opcional): Seu token de API do Diffbot. Usa a variável de ambiente `DIFFBOT_API_TOKEN`, depois `~/.diffbot/credentials` se não for informado.
+- `size` (int, opcional): Número máximo de entidades a retornar. Padrão: `5`.
+- `filter` (str, opcional): Campos de entidade separados por espaço a retornar (filtro DQL), por exemplo `"name homepageUri description"`. Mantém as respostas pequenas. Padrão: `None`.
+
+Ao chamar a ferramenta (ou quando um agente a invoca), os seguintes parâmetros estão disponíveis:
+
+- `query` (str): **Obrigatório**. Uma consulta Diffbot Query Language (DQL).
+
+## Recursos
+
+- **Consultas DQL**: Pesquise um grafo de organizações, pessoas, artigos, produtos e mais
+- **Filtragem de Campos**: Retorne apenas os campos de entidade necessários para manter as respostas pequenas
+- **Limite de Resultados**: Controle o número de entidades com `size`
+- **Suporte Assíncrono**: Funciona com `arun` em fluxos de agentes assíncronos
+
+## Recursos Adicionais
+
+- [Diffbot Python SDK](https://github.com/diffbot/diffbot-python)
+- [`diffbot` on PyPI](https://pypi.org/project/diffbot/)
+- [Diffbot Query Language (DQL) quickstart](https://docs.diffbot.com/docs/dql-quickstart)
+- [Diffbot](https://app.diffbot.com/get-started)
