@@ -29,7 +29,7 @@ Set your Diffbot API token as an environment variable:
 export DIFFBOT_API_TOKEN='YOUR_DIFFBOT_TOKEN'
 ```
 
-Get a free Diffbot token at https://app.diffbot.com/get-started. The tool also accepts `DIFFBOT_TOKEN` as a fallback (the variable used by the Diffbot MCP server) and reads `~/.diffbot/credentials`.
+Get a free Diffbot token at https://app.diffbot.com/get-started. The tool also reads `~/.diffbot/credentials`.
 
 <Note>
 The tool uses the current [`diffbot`](https://pypi.org/project/diffbot/) package ([GitHub](https://github.com/diffbot/diffbot-python)). The older `diffbot-python` package is legacy and receives no further updates.
@@ -97,7 +97,7 @@ tool.run(query='type:Article tags.label:"Artificial Intelligence" sortBy:date')
 
 The `DiffbotKnowledgeGraphTool` accepts the following parameters during initialization:
 
-- `api_token` (str, optional): Your Diffbot API token. Falls back to the `DIFFBOT_API_TOKEN` environment variable, then `~/.diffbot/credentials`, then `DIFFBOT_TOKEN`.
+- `api_token` (str, optional): Your Diffbot API token. Falls back to the `DIFFBOT_API_TOKEN` environment variable, then `~/.diffbot/credentials`.
 - `size` (int, optional): Maximum number of entities to return. Defaults to `5`.
 - `filter` (str, optional): Space-separated entity fields to return (DQL filter), e.g. `"name homepageUri description"`. Keeps responses small. Defaults to `None`.
 

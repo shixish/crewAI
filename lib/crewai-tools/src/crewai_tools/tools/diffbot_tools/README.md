@@ -14,7 +14,7 @@ These tools let CrewAI agents use [Diffbot](https://www.diffbot.com/) through th
 uv add crewai[tools] diffbot
 ```
 
-Get a free Diffbot token at https://app.diffbot.com/get-started and set it as `DIFFBOT_API_TOKEN` (`DIFFBOT_TOKEN` and `~/.diffbot/credentials` are also read).
+Get a free Diffbot token at https://app.diffbot.com/get-started and set it as `DIFFBOT_API_TOKEN` (`~/.diffbot/credentials` is also read).
 
 ## Example
 

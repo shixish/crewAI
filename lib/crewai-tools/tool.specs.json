@@ -8915,12 +8915,6 @@
           "description": "API token for Diffbot (free token at https://app.diffbot.com/get-started)",
           "name": "DIFFBOT_API_TOKEN",
           "required": true
-        },
-        {
-          "default": null,
-          "description": "Fallback Diffbot API token variable, as used by the Diffbot MCP server",
-          "name": "DIFFBOT_TOKEN",
-          "required": false
         }
       ],
       "humanized_name": "Diffbot Extract",
@@ -8984,7 +8978,7 @@
               }
             ],
             "default": null,
-            "description": "Diffbot API token. Falls back to DIFFBOT_API_TOKEN, ~/.diffbot/credentials, then DIFFBOT_TOKEN. Get a free token at https://app.diffbot.com/get-started.",
+            "description": "Diffbot API token. Falls back to DIFFBOT_API_TOKEN, then ~/.diffbot/credentials. Get a free token at https://app.diffbot.com/get-started.",
             "required": false,
             "title": "Api Token"
           },
@@ -9048,12 +9042,6 @@
           "description": "API token for Diffbot (free token at https://app.diffbot.com/get-started)",
           "name": "DIFFBOT_API_TOKEN",
           "required": true
-        },
-        {
-          "default": null,
-          "description": "Fallback Diffbot API token variable, as used by the Diffbot MCP server",
-          "name": "DIFFBOT_TOKEN",
-          "required": false
         }
       ],
       "humanized_name": "Diffbot Knowledge Graph",
@@ -9117,7 +9105,7 @@
               }
             ],
             "default": null,
-            "description": "Diffbot API token. Falls back to DIFFBOT_API_TOKEN, ~/.diffbot/credentials, then DIFFBOT_TOKEN. Get a free token at https://app.diffbot.com/get-started.",
+            "description": "Diffbot API token. Falls back to DIFFBOT_API_TOKEN, then ~/.diffbot/credentials. Get a free token at https://app.diffbot.com/get-started.",
             "required": false,
             "title": "Api Token"
           },
@@ -9173,12 +9161,6 @@
           "description": "API token for Diffbot (free token at https://app.diffbot.com/get-started)",
           "name": "DIFFBOT_API_TOKEN",
           "required": true
-        },
-        {
-          "default": null,
-          "description": "Fallback Diffbot API token variable, as used by the Diffbot MCP server",
-          "name": "DIFFBOT_TOKEN",
-          "required": false
         }
       ],
       "humanized_name": "Diffbot Web Search",
@@ -9242,7 +9224,7 @@
               }
             ],
             "default": null,
-            "description": "Diffbot API token. Falls back to DIFFBOT_API_TOKEN, ~/.diffbot/credentials, then DIFFBOT_TOKEN. Get a free token at https://app.diffbot.com/get-started.",
+            "description": "Diffbot API token. Falls back to DIFFBOT_API_TOKEN, then ~/.diffbot/credentials. Get a free token at https://app.diffbot.com/get-started.",
             "required": false,
             "title": "Api Token"
           },

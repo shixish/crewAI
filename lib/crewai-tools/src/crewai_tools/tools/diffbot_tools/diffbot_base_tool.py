@@ -12,8 +12,7 @@ class DiffbotBaseTool(BaseTool):
     """Shared setup for Diffbot tools: token resolution, SDK clients and errors.
 
     The token is resolved from ``api_token``, then ``DIFFBOT_API_TOKEN`` /
-    ``~/.diffbot/credentials`` (via ``diffbot.resolve_token``), then
-    ``DIFFBOT_TOKEN`` (the variable the Diffbot MCP server uses).
+    ``~/.diffbot/credentials`` (via ``diffbot.resolve_token``).
 
     Attributes:
         api_token: Diffbot API token. Get a free one at
@@ -26,7 +25,7 @@ class DiffbotBaseTool(BaseTool):
         default=None,
         description=(
             "Diffbot API token. Falls back to DIFFBOT_API_TOKEN, "
-            "~/.diffbot/credentials, then DIFFBOT_TOKEN. "
+            "then ~/.diffbot/credentials. "
             "Get a free token at https://app.diffbot.com/get-started."
         ),
         json_schema_extra={"required": False},
@@ -41,14 +40,6 @@ class DiffbotBaseTool(BaseTool):
                     "(free token at https://app.diffbot.com/get-started)"
                 ),
                 required=True,
-            ),
-            EnvVar(
-                name="DIFFBOT_TOKEN",
-                description=(
-                    "Fallback Diffbot API token variable, "
-                    "as used by the Diffbot MCP server"
-                ),
-                required=False,
             ),
         ]
     )
@@ -75,6 +66,7 @@ class DiffbotBaseTool(BaseTool):
                     "Please install it with: uv add 'crewai-tools[diffbot]'"
                 ) from None
 
+        # Silent fallback for existing integrations that already set DIFFBOT_TOKEN.
         token = resolve_token(self.api_token) or os.getenv("DIFFBOT_TOKEN", "").strip()
         if not token:
             raise ValueError(

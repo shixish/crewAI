@@ -213,4 +213,5 @@ def test_exported_and_described_for_tool_specs(
     assert spec["package_dependencies"] == ["diffbot"]
     env = {e["name"]: e["required"] for e in spec["env_vars"]}
     assert env["DIFFBOT_API_TOKEN"] is True
+    assert "DIFFBOT_TOKEN" not in env
     assert spec["run_params_schema"]["required"] == required

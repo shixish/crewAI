@@ -29,7 +29,7 @@ uv add crewai[tools] diffbot
 export DIFFBOT_API_TOKEN='YOUR_DIFFBOT_TOKEN'
 ```
 
-احصل على رمز Diffbot مجاني من https://app.diffbot.com/get-started. تقبل الأداة أيضًا `DIFFBOT_TOKEN` كبديل (المتغير الذي يستخدمه خادم Diffbot MCP) وتقرأ `~/.diffbot/credentials`.
+احصل على رمز Diffbot مجاني من https://app.diffbot.com/get-started. تقرأ الأداة أيضًا `~/.diffbot/credentials`.
 
 <Note>
 تستخدم الأداة حزمة [`diffbot`](https://pypi.org/project/diffbot/) الحالية ([GitHub](https://github.com/diffbot/diffbot-python)). حزمة `diffbot-python` القديمة قديمة (legacy) ولن تتلقى المزيد من التحديثات.
@@ -72,7 +72,7 @@ print(result)
 
 تقبل `DiffbotSearchTool` المعاملات التالية عند التهيئة:
 
-- `api_token` (str, اختياري): رمز Diffbot API الخاص بك. إذا لم يُحدد، يُستخدم متغير البيئة `DIFFBOT_API_TOKEN` ثم `~/.diffbot/credentials` ثم `DIFFBOT_TOKEN`.
+- `api_token` (str, اختياري): رمز Diffbot API الخاص بك. إذا لم يُحدد، يُستخدم متغير البيئة `DIFFBOT_API_TOKEN` ثم `~/.diffbot/credentials`.
 - `num_results` (int, اختياري): الحد الأقصى لعدد النتائج. تستخدم `None` القيمة الافتراضية لـ API. الافتراضي: `5`.
 - `snippet_length` (str, اختياري): مقدار محتوى الصفحة المطابق الذي يُرجَع لكل نتيجة: `"short"` أو `"medium"` أو `"long"` أو `"full"`. تستخدم `None` القيمة الافتراضية لـ API. الافتراضي: `None`.
 

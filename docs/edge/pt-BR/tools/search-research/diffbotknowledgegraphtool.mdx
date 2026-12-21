@@ -29,7 +29,7 @@ Defina seu token de API do Diffbot como uma variável de ambiente:
 export DIFFBOT_API_TOKEN='YOUR_DIFFBOT_TOKEN'
 ```
 
-Obtenha um token gratuito do Diffbot em https://app.diffbot.com/get-started. A ferramenta também aceita `DIFFBOT_TOKEN` como alternativa (a variável usada pelo servidor MCP do Diffbot) e lê `~/.diffbot/credentials`.
+Obtenha um token gratuito do Diffbot em https://app.diffbot.com/get-started. A ferramenta também lê `~/.diffbot/credentials`.
 
 <Note>
 A ferramenta usa o pacote atual [`diffbot`](https://pypi.org/project/diffbot/) ([GitHub](https://github.com/diffbot/diffbot-python)). O pacote antigo `diffbot-python` é legado e não receberá mais atualizações.
@@ -97,7 +97,7 @@ tool.run(query='type:Article tags.label:"Artificial Intelligence" sortBy:date')
 
 A `DiffbotKnowledgeGraphTool` aceita os seguintes parâmetros durante a inicialização:
 
-- `api_token` (str, opcional): Seu token de API do Diffbot. Usa a variável de ambiente `DIFFBOT_API_TOKEN`, depois `~/.diffbot/credentials` e depois `DIFFBOT_TOKEN` se não for informado.
+- `api_token` (str, opcional): Seu token de API do Diffbot. Usa a variável de ambiente `DIFFBOT_API_TOKEN`, depois `~/.diffbot/credentials` se não for informado.
 - `size` (int, opcional): Número máximo de entidades a retornar. Padrão: `5`.
 - `filter` (str, opcional): Campos de entidade separados por espaço a retornar (filtro DQL), por exemplo `"name homepageUri description"`. Mantém as respostas pequenas. Padrão: `None`.
 
